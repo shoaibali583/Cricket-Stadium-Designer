@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#073b2b" />
+  <title>Boundary | 3D Cricket Stadium Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Boundary home">
+        <span class="brand-mark">B</span>
+        <span><strong>BOUNDARY</strong><small>STADIUM STUDIO</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+        <button class="nav-item" data-view="designer"><span class="nav-icon">◈</span> Stadium designer</button>
+        <button class="nav-item" data-view="customize"><span class="nav-icon">◉</span> Customization</button>
+        <button class="nav-item" data-view="preview"><span class="nav-icon">◫</span> 3D preview</button>
+        <button class="nav-item" data-view="projects"><span class="nav-icon">▤</span> My projects</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-icon">✦</span>
+          <strong>Need a hand?</strong>
+          <p>Explore the controls to shape your dream cricket ground.</p>
+          <button id="helpBtn" class="text-button">Quick guide <span>↗</span></button>
+        </div>
+        <div class="profile">
+          <div class="avatar">SA</div>
+          <div><strong>Stadium Designer</strong><small>Student workspace</small></div>
+          <span class="more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumbCurrent">Dashboard</strong></div>
+        <div class="top-actions">
+          <span class="save-status"><i></i><span id="saveStatus">All changes saved</span></span>
+          <button class="icon-button" id="resetBtn" title="Reset design" aria-label="Reset design">↺</button>
+          <button class="button button-dark button-small" id="saveBtn">Save design <span>↗</span></button>
+        </div>
+      </header>
+
+      <section class="view active-view" id="dashboardView">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR CREATIVE PLAYGROUND</p>
+            <h1>Design a stadium<br><span>that makes history.</span></h1>
+            <p class="lead">Build, customize and explore your own cricket stadium in an interactive 3D workspace.</p>
+            <div class="welcome-actions">
+              <button class="button button-green" data-go="designer">Start designing <span>→</span></button>
+              <button class="button button-light" data-go="projects">Explore projects</button>
+            </div>
+          </div>
+          <div class="hero-art">
+            <div class="hero-glow"></div>
+            <div class="hero-tag"><span class="live-dot"></span> 3D STUDIO</div>
+            <div class="hero-stadium">
+              <div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div>
+              <div class="hero-field"><div class="hero-pitch"></div><div class="hero-wicket"></div></div>
+              <div class="hero-stand stand-a"></div><div class="hero-stand stand-b"></div>
+              <div class="hero-stand stand-c"></div><div class="hero-stand stand-d"></div>
+              <div class="hero-light light-a"></div><div class="hero-light light-b"></div>
+            </div>
+            <div class="hero-caption"><strong>THE NEXT BIG THING</strong><span>Your stadium. Your rules.</span></div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">GET STARTED</p><h2>What would you like to create?</h2></div>
+          <span class="muted-note">01 / 04</span>
+        </div>
+        <div class="feature-grid">
+          <button class="feature-card feature-primary" data-go="designer">
+            <span class="feature-symbol">◈</span><span class="feature-arrow">↗</span>
+            <strong>Stadium designer</strong><small>Build your ground from the field up.</small>
+          </button>
+          <button class="feature-card" data-go="customize">
+            <span class="feature-symbol">◉</span><span class="feature-arrow">↗</span>
+            <strong>Make it yours</strong><small>Set colors, lighting and atmosphere.</small>
+          </button>
+          <button class="feature-card" data-go="preview">
+            <span class="feature-symbol">◎</span><span class="feature-arrow">↗</span>
+            <strong>Explore in 3D</strong><small>Rotate around your stadium.</small>
+          </button>
+          <button class="feature-card" data-go="projects">
+            <span class="feature-symbol">▤</span><span class="feature-arrow">↗</span>
+            <strong>My projects</strong><small>Pick up where you left off.</small>
+          </button>
+        </div>
+        <div class="bottom-note"><span class="note-icon">✦</span><span><strong>Design tip</strong> Start with the ground and seating bowl, then bring your stadium to life with lighting.</span></div>
+      </section>
+
+      <section class="view" id="designerView">
+        <div class="page-heading">
+          <div><p class="eyebrow">BUILD YOUR VISION</p><h1>Stadium designer</h1><p class="lead compact">Select a component and adjust your stadium in real time.</p></div>
+          <div class="heading-actions"><span class="pill"><i></i> LIVE 3D SCENE</span><button class="button button-green button-small" data-go="preview">Full preview ↗</button></div>
+        </div>
+        <div class="editor-layout">
+          <div class="tool-panel">
+            <div class="panel-title">STADIUM ELEMENTS <span>＋</span></div>
+            <div class="panel-title">STADIUM ELEMENTS <span>＋ / −</span></div>
+            <div class="component-list">
+              <div class="component-row"><span>▰ <b>Playing field</b></span><span class="component-state">Required</span></div>
+              <div class="component-row"><span>▥ <b>Seating stands</b></span><button class="component-toggle" data-component="stands" aria-pressed="true">Remove</button></div>
+              <div class="component-row"><span>☼ <b>Floodlights</b></span><button class="component-toggle" data-component="lights" aria-pressed="true">Remove</button></div>
+              <div class="component-row"><span>▣ <b>Scoreboard</b></span><button class="component-toggle" data-component="scoreboard" aria-pressed="true">Remove</button></div>
+              <div class="component-row"><span>♟ <b>Audience</b></span><button class="component-toggle" data-component="audience" aria-pressed="false">Add</button></div>
+              <div class="component-row"><span>🏏 <b>Moving ball</b></span><button class="component-toggle" data-component="ball" aria-pressed="false">Add</button></div>
+            </div>
+            <div class="panel-divider"></div>
+            <div class="panel-title">STADIUM TEMPLATE</div>
+            <select id="templateSelect" class="text-input"><option value="classic">Classic Oval</option><option value="modern">Modern Arena</option><option value="international">International Bowl</option></select>
+            <div class="panel-divider"></div>
+            <div class="panel-title">SCENE TOOLS</div>
+            <button class="tool-item compact-tool" id="cameraReset"><span>⟳</span><div><b>Reset camera</b></div></button>
+            <button class="tool-item compact-tool" id="toggleGrid"><span>▦</span><div><b>Toggle grid</b></div></button>\n            <button class="tool-item compact-tool" id="toggleMotion"><span>▶</span><div><b>Animate ball</b></div></button>
+            <div class="panel-tip"><span>✦</span><p><b>Quick tip</b><br>Drag to orbit. Scroll to zoom. Right-drag to pan.</p></div>
+          </div>
+          <div class="viewport-wrap">
+            <div class="viewport-top"><div><span class="live-dot"></span> LIVE CANVAS <span class="viewport-separator">/</span> <span id="selectedObjectLabel">Playing field</span></div><div class="viewport-tools"><button id="viewTop" title="Top view">TOP</button><button id="viewSide" title="Side view">SIDE</button><button id="viewHome" title="Default view">HOME</button></div></div>
+            <div id="stadiumCanvas" class="stadium-canvas" aria-label="Interactive 3D cricket stadium"></div>
+            <div class="viewport-bottom"><span>◉ ORBIT CONTROLS ENABLED</span><span>THREE-DIMENSIONAL VIEW</span></div>
+          </div>
+          <aside class="properties-panel">
+            <div class="panel-title">PROPERTIES <span>•••</span></div>
+            <div class="property-block"><label for="stadiumName">STADIUM NAME</label><input id="stadiumName" value="Boundary Arena" maxlength="32"></div>
+            <div class="property-block"><label>GROUND COLOR</label><div class="swatches" id="groundSwatches"><button class="swatch active" data-color="#3c9b61" style="--swatch:#3c9b61" aria-label="Green"></button><button class="swatch" data-color="#75a94b" style="--swatch:#75a94b" aria-label="Lime"></button><button class="swatch" data-color="#286b49" style="--swatch:#286b49" aria-label="Deep green"></button><button class="swatch" data-color="#4b9b9b" style="--swatch:#4b9b9b" aria-label="Teal"></button></div></div>
+            <div class="property-block"><label for="seatColor">SEAT COLOR</label><div class="color-input-row"><input type="color" id="seatColor" value="#0d6847"><span id="seatColorValue">#0D6847</span></div></div>
+            <div class="property-block"><label for="capacity">STADIUM CAPACITY</label><div class="range-label"><span>Seats</span><strong id="capacityValue">35,000</strong></div><input class="range" id="capacity" type="range" min="10000" max="80000" step="5000" value="35000"></div>
+            <div class="property-block"><label>ATMOSPHERE</label><div class="segmented"><button class="active" data-mode="day">☀ Day</button><button data-mode="night">☾ Night</button></div></div>
+            <div class="property-footer"><button class="button button-green full-width" id="applyBtn">Apply changes <span>✓</span></button><button class="button button-quiet full-width" id="undoBtn">Reset settings</button></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="customizeView">
+        <div class="page-heading"><div><p class="eyebrow">PERSONALIZE YOUR ARENA</p><h1>Customization</h1><p class="lead compact">Fine-tune the look and feel of your cricket stadium.</p></div></div>
+        <div class="custom-grid">
+          <div class="custom-card"><div class="custom-card-head"><span class="custom-icon">▰</span><div><h3>Playing surface</h3><p>Choose your field's character.</p></div></div><label>GRASS COLOR</label><div class="large-swatches"><button class="swatch active" data-ground="#3c9b61" style="--swatch:#3c9b61"></button><button class="swatch" data-ground="#75a94b" style="--swatch:#75a94b"></button><button class="swatch" data-ground="#286b49" style="--swatch:#286b49"></button><button class="swatch" data-ground="#4b9b9b" style="--swatch:#4b9b9b"></button></div><p class="hint">Select a grass tone for the main playing area.</p></div>
+          <div class="custom-card"><div class="custom-card-head"><span class="custom-icon">▥</span><div><h3>Seating & stands</h3><p>Give your crowd a home.</p></div></div><label>SEAT COLOR</label><div class="large-swatches"><button class="swatch active" data-seat="#0d6847" style="--swatch:#0d6847"></button><button class="swatch" data-seat="#163b70" style="--swatch:#163b70"></button><button class="swatch" data-seat="#a13c37" style="--swatch:#a13c37"></button><button class="swatch" data-seat="#d5a43c" style="--swatch:#d5a43c"></button></div><p class="hint">Choose a signature color for your seating bowl.</p></div>
+          <div class="custom-card"><div class="custom-card-head"><span class="custom-icon">☼</span><div><h3>Lighting & mood</h3><p>Set the scene for match day.</p></div></div><label>ATMOSPHERE</label><div class="mode-cards"><button class="mode-card active" data-custom-mode="day"><span>☀</span><b>Daylight</b><small>Bright & natural</small></button><button class="mode-card" data-custom-mode="night"><span>☾</span><b>Night match</b><small>Under the lights</small></button></div></div>
+          <div class="custom-card"><div class="custom-card-head"><span class="custom-icon">◫</span><div><h3>Stadium details</h3><p>Update your arena identity.</p></div></div><label for="customName">STADIUM NAME</label><input id="customName" class="text-input" value="Boundary Arena"><label for="customCapacity" class="spaced-label">SEATING CAPACITY</label><select id="customCapacity" class="text-input"><option>20,000</option><option selected>35,000</option><option>50,000</option><option>65,000</option><option>80,000</option></select></div>
+        </div>
+        <div class="custom-actions"><button class="button button-light" id="customReset">Reset all</button><button class="button button-green" id="customApply">Apply customization <span>✓</span></button></div>
+      </section>
+
+      <section class="view" id="previewView">
+        <div class="page-heading"><div><p class="eyebrow">TAKE A CLOSER LOOK</p><h1>3D stadium preview</h1><p class="lead compact">Explore your arena from every angle.</p></div><button class="button button-light button-small" data-go="designer">← Back to editor</button></div>
+        <div class="preview-stage"><div id="previewCanvas" class="preview-canvas"></div><div class="preview-overlay"><span class="pill"><i></i> INTERACTIVE 3D</span><h2 id="previewName">Boundary Arena</h2><p id="previewMeta">35,000 seats · Daylight mode</p><div class="preview-controls"><button id="previewReset">⟳ Reset view</button><button id="previewNight">☾ Toggle lighting</button></div></div><div class="preview-hint">DRAG TO ROTATE &nbsp; · &nbsp; SCROLL TO ZOOM</div></div>
+        <div class="preview-stats"><div><small>STADIUM CAPACITY</small><strong id="statCapacity">35,000</strong></div><div><small>GROUND TYPE</small><strong>Cricket oval</strong></div><div><small>DESIGN STATUS</small><strong><span class="status-dot"></span> In progress</strong></div></div>
+      </section>
+
+      <section class="view" id="projectsView">
+        <div class="page-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>My projects</h1><p class="lead compact">Your stadium concepts, all in one place.</p></div><button class="button button-green button-small" data-go="designer">＋ New design</button></div>
+        <div class="project-card"><div class="project-thumb"><div class="mini-field"><div></div></div></div><div class="project-info"><span class="project-tag">CURRENT PROJECT</span><h3 id="projectCardName">Boundary Arena</h3><p>Cricket stadium · 3D concept</p><small id="projectSavedAt">Last edited just now</small></div><button class="button button-light button-small" data-go="designer">Open project →</button></div>
+        <div class="empty-project-note"><span>✦</span><div><b>Your next big idea starts here.</b><p>Start a new design and experiment with layouts, colors and stadium features.</p></div></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="helpModal"><div class="modal"><button class="modal-close" id="closeHelp">×</button><span class="modal-kicker">QUICK GUIDE</span><h2>Make yourself at home.</h2><p>Use the left panel to choose stadium elements. Drag inside the 3D canvas to orbit around your ground, scroll to zoom, and use the properties panel to personalize your arena.</p><button class="button button-green" id="gotIt">Got it</button></div></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
